@@ -5,7 +5,6 @@
 package main
 
 import (
-	_ "github.com/golang-jwt/jwt"
 	"context"
 	"os"
 	"time"
@@ -21,6 +20,7 @@ import (
 	libsentry "github.com/bborbe/sentry"
 	"github.com/bborbe/service"
 	libtime "github.com/bborbe/time"
+	_ "github.com/golang-jwt/jwt/v5"
 	"github.com/golang/glog"
 	"github.com/gorilla/mux"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
