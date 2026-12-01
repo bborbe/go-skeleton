@@ -50,6 +50,15 @@ BUILD_REPO_URL ?= https://github.com/$(SERVICE).git
 BUILD_DOCKERFILE ?= Dockerfile
 BUILD_PUSH_SECRET ?= buildkit-push
 
+# The cluster build script is shared: it lives in bborbe/coding and is fetched at
+# build time, so a change to it is one PR there instead of one PR in every repo.
+# Only build-cluster.sh and build-job.yaml are fetched; cluster-alias.sh stays
+# vendored (the parse-time BUILD_TARGET probe sources it) and is copied into the
+# fetch dir, so the probe and the build can never resolve different aliases.
+BUILD_SCRIPTS_URL ?= https://raw.githubusercontent.com/bborbe/coding/master/hack
+BUILD_SCRIPTS_DIR ?= $(CURDIR)/.build-scripts
+PUSH ?= true
+
 # Build clock, pinned to the built commit instead of the wall clock so that two
 # builds of the same commit can produce the same image. SOURCE_DATE_EPOCH is
 # consumed by BuildKit for timestamp clamping; BUILD_DATE is the value the
@@ -95,6 +104,12 @@ else
 # empty TAG, so an unset VERSION is a loud failure; any default would instead publish
 # a tag the checked-out tree does not correspond to. Pass it explicitly:
 #   make build BUILD_TARGET=<cluster> REF=<sha> VERSION=<tag>
+	@mkdir -p $(BUILD_SCRIPTS_DIR)
+	@curl -fsSL --retry 3 -H 'Cache-Control: no-cache' -o $(BUILD_SCRIPTS_DIR)/build-cluster.sh $(BUILD_SCRIPTS_URL)/build-cluster.sh
+	@curl -fsSL --retry 3 -H 'Cache-Control: no-cache' -o $(BUILD_SCRIPTS_DIR)/build-job.yaml $(BUILD_SCRIPTS_URL)/build-job.yaml
+	@cp hack/cluster-alias.sh $(BUILD_SCRIPTS_DIR)/
+	@chmod +x $(BUILD_SCRIPTS_DIR)/build-cluster.sh
+	@if command -v sha256sum >/dev/null 2>&1; then sha256sum $(BUILD_SCRIPTS_DIR)/build-cluster.sh; else shasum -a 256 $(BUILD_SCRIPTS_DIR)/build-cluster.sh; fi
 	BUILD_TARGET='$(BUILD_TARGET)' \
 	NAMESPACE='$(BUILD_NAMESPACE)' \
 	REPO_URL='$(BUILD_REPO_URL)' \
@@ -102,10 +117,10 @@ else
 	TAG='$(VERSION)' \
 	DOCKERFILE='$(BUILD_DOCKERFILE)' \
 	IMAGE='$(DOCKER_REGISTRY)/$(SERVICE)' \
-	PUSH='true' \
+	PUSH='$(PUSH)' \
 	PUSH_SECRET='$(BUILD_PUSH_SECRET)' \
 	TIMEOUT='$(BUILD_TIMEOUT)' \
-	hack/build-cluster.sh
+	$(BUILD_SCRIPTS_DIR)/build-cluster.sh
 endif
 
 # A remote target pushes from inside the cluster and never loads the image on
