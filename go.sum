@@ -10,8 +10,8 @@ github.com/bborbe/collection v1.21.9 h1:OjPoCj+s+6/ZOcrB0PQU0M9p0OaWVdgWyl5+DhIb
 github.com/bborbe/collection v1.21.9/go.mod h1:nMOfUE29djizqSTytT+OGvl41NvFfU1HpIjRnpl8Zco=
 github.com/bborbe/errors v1.7.1 h1:/noxWpxSsRwPx3W6bkAHArPZIoIas7Vm4uwZgP8vyyo=
 github.com/bborbe/errors v1.7.1/go.mod h1:+E6qAPGkKK+ZOTRh7+a8OFDtqvFiQwg0BUmXZvTdKag=
-github.com/bborbe/http v1.28.2 h1:mGJuH9AYMZAjSgyG9OCiySf6h4iFPK8AT3+b5ctTnEk=
-github.com/bborbe/http v1.28.2/go.mod h1:C2buJ4oITR5N5JW4f4whmxoeAcO8jTWjQVz2OWJvfsQ=
+github.com/bborbe/http v1.29.0 h1:K3wRuhJi+DmU8ryp1MFkSojVdu8pcjncik+PvneGvk8=
+github.com/bborbe/http v1.29.0/go.mod h1:6dwkrpePGgAvj6dDwdre4v/i6LkIdkaMVzozt5DafVc=
 github.com/bborbe/kafka v1.30.4 h1:SBRRnc3GDg0uY8yo3TUu8Jmy/dS/3g5Wf0sUDCQ0SKs=
 github.com/bborbe/kafka v1.30.4/go.mod h1:BwuXDtyWqFqefdv5wm2NhR374jsW23tZ1mmg2hhpE50=
 github.com/bborbe/kv v1.21.31 h1:SrWQ9dZchhnnOBSIzTaa655Tg3izbbKU/l1YBui8Xg8=

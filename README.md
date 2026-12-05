@@ -84,6 +84,7 @@ make precommit
 | `/gc` | Run garbage collection |
 | `/testloglevel` | Test logging at all levels |
 | `/sentryalert` | Test Sentry integration |
+| `/debug/pprof/` | Go profiling endpoints (CPU, heap, goroutine, trace). Loopback only — every other caller gets `404`, and `X-Forwarded-For`/`X-Real-IP` are ignored so a forwarded header cannot claim locality. Reach it from inside a pod with `kubectl exec <pod> -- curl -s localhost:8080/debug/pprof/`; `kubectl port-forward` arrives from the node address and is refused. A reverse proxy or sidecar on the same host connects from loopback and defeats the gate, so do not front the service with one when you rely on it. |
 
 ## Development Commands
 

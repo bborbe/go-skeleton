@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	github.com/bborbe/boltkv v1.17.1
 	github.com/bborbe/errors v1.7.1
-	github.com/bborbe/http v1.28.2
+	github.com/bborbe/http v1.29.0
 	github.com/bborbe/kafka v1.30.4
 	github.com/bborbe/kv v1.21.31
 	github.com/bborbe/log v1.7.10
