@@ -54,6 +54,17 @@ var _ = Describe("createRouter", func() {
 
 		Expect(resp.Code).To(Equal(http.StatusOK))
 	})
+
+	It("keeps the readiness route after the router extraction", func() {
+		req := httptest.NewRequest(http.MethodGet, "/readiness", nil)
+		req.RemoteAddr = "127.0.0.1:1234"
+		resp := httptest.NewRecorder()
+
+		router.ServeHTTP(resp, req)
+
+		Expect(resp.Code).To(Equal(http.StatusOK))
+		Expect(resp.Body.String()).To(Equal("OK"))
+	})
 })
 
 func TestSuite(t *testing.T) {
