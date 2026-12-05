@@ -89,17 +89,7 @@ func (a *application) createHTTPServer(
 		ctx, cancel := context.WithCancel(ctx)
 		defer cancel()
 
-		router := mux.NewRouter()
-		router.Path("/healthz").Handler(factory.CreateHealthzHandler())
-		router.Path("/readiness").Handler(libhttp.NewPrintHandler("OK"))
-		router.Path("/metrics").Handler(promhttp.Handler())
-		router.Path("/resetdb").Handler(libkv.NewResetHandler(db, cancel))
-		router.Path("/resetbucket/{BucketName}").Handler(libkv.NewResetBucketHandler(db, cancel))
-		router.Path("/setloglevel/{level}").
-			Handler(log.NewSetLoglevelHandler(ctx, log.NewLogLevelSetter(2, 5*time.Minute)))
-		router.Path("/gc").Handler(libhttp.NewGarbageCollectorHandler())
-		router.Path("/testloglevel").Handler(factory.CreateTestLoglevelHandler())
-		router.Path("/sentryalert").Handler(factory.CreateSentryAlertHandler(sentryClient))
+		router := createRouter(ctx, cancel, sentryClient, db)
 
 		glog.V(2).Infof("starting http server listen on %s", a.Listen)
 		return libhttp.NewServer(
@@ -107,4 +97,27 @@ func (a *application) createHTTPServer(
 			router,
 		).Run(ctx)
 	}
+}
+
+func createRouter(
+	ctx context.Context,
+	cancel context.CancelFunc,
+	sentryClient libsentry.Client,
+	db libkv.DB,
+) *mux.Router {
+	router := mux.NewRouter()
+	router.Path("/healthz").Handler(factory.CreateHealthzHandler())
+	router.Path("/readiness").Handler(libhttp.NewPrintHandler("OK"))
+	router.Path("/metrics").Handler(promhttp.Handler())
+	router.Path("/resetdb").Handler(libkv.NewResetHandler(db, cancel))
+	router.Path("/resetbucket/{BucketName}").Handler(libkv.NewResetBucketHandler(db, cancel))
+	router.Path("/setloglevel/{level}").
+		Handler(log.NewSetLoglevelHandler(ctx, log.NewLogLevelSetter(2, 5*time.Minute)))
+	router.Path("/gc").Handler(libhttp.NewGarbageCollectorHandler())
+	router.Path("/testloglevel").Handler(factory.CreateTestLoglevelHandler())
+	router.Path("/sentryalert").Handler(factory.CreateSentryAlertHandler(sentryClient))
+
+	libhttp.RegisterPprofIfLoopbackRequest(router)
+
+	return router
 }

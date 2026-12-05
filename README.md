@@ -84,6 +84,7 @@ make precommit
 | `/gc` | Run garbage collection |
 | `/testloglevel` | Test logging at all levels |
 | `/sentryalert` | Test Sentry integration |
+| `/debug/pprof/` | Go profiling endpoints (CPU, heap, goroutine, trace). The gate reads only the connection's remote address and ignores forwarded headers (`X-Forwarded-For`/`X-Real-IP`), so a request forwarded by `kubectl port-forward`, a reverse proxy or a sidecar on the same host arrives from loopback and **passes** the gate; every other caller gets `404`. Reach it from outside the pod with `kubectl exec <pod> -- curl -s localhost:8080/debug/pprof/`. A service that needs to expose profiling more widely should use `RegisterPprofWithAuth` instead. |
 
 ## Development Commands
 
