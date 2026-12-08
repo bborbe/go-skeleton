@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
-## Unreleased
+## v0.12.0
 
 - docs: correct the pprof gate note in the README — `kubectl port-forward`, a reverse proxy or a same-host sidecar arrives from loopback and passes the loopback check, so the row now says that instead of claiming port-forward is refused and points at `RegisterPprofWithAuth` for wider exposure; add a router test asserting `/readiness` still answers `200 OK` after the `createRouter` extraction
 - feat: serve pprof from the skeleton by default — `createRouter` registers `libhttp.RegisterPprofIfLoopbackRequest`, so `/debug/pprof/` is mounted on every service started from this template and answers `404` to any request whose connection remote address is not loopback (forwarded headers are ignored). The listen address is not used as a gate because a deployed service binds `:8080`; reach the endpoints with `kubectl exec … curl localhost:8080/debug/pprof/`, since `kubectl port-forward` connects from the node address. A same-host proxy or sidecar connects from loopback and defeats the gate. The router construction moves into `createRouter` so the wiring is testable, and `main_test.go` asserts the loopback `200` and remote `404` against the production router.
