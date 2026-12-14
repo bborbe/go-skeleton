@@ -26,6 +26,13 @@
 # move a code change rather than an edit to every opted-in repo.
 # pushSecret and deadlineSeconds are optional; when absent the watcher uses the
 # same defaults hack/build-cluster.sh's caller does (buildkit-push, 3600s).
+#
+# changelog: from-commits — the release builds its version section from the
+# commit subjects since the last tag instead of renaming a hand-written
+# `## Unreleased`. Scalar on one line on purpose: the coding plugin matches
+# ^[[:space:]]*changelog:[[:space:]]*from-commits when it decides whether to
+# append a bullet.
+changelog: from-commits
 release:
   autoRelease: true
   changelogRewrite: false
