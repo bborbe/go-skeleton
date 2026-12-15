@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## v0.13.0
+
+- **feat** — 70fa26d opt into commit-built changelog sections
+
 ## v0.12.0
 
 - docs: correct the pprof gate note in the README — `kubectl port-forward`, a reverse proxy or a same-host sidecar arrives from loopback and passes the loopback check, so the row now says that instead of claiming port-forward is refused and points at `RegisterPprofWithAuth` for wider exposure; add a router test asserting `/readiness` still answers `200 OK` after the `createRouter` extraction
