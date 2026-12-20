@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+
+- chore: update github.com/bborbe/boltkv to v1.18.2, github.com/bborbe/errors to v1.7.4, github.com/bborbe/http to v1.29.2, github.com/bborbe/kafka to v1.30.8, github.com/bborbe/kv to v1.21.34, github.com/bborbe/log to v1.7.13, github.com/bborbe/metrics to v0.6.18, github.com/bborbe/run to v1.13.3, github.com/bborbe/sentry to v1.11.4, github.com/bborbe/service to v1.12.5, github.com/bborbe/time to v1.27.33, github.com/getsentry/sentry-go to v0.50.1, github.com/onsi/ginkgo/v2 to v2.39.1, github.com/onsi/gomega to v1.47.1
+
 ## v0.13.0
 
 - **feat** — 70fa26d opt into commit-built changelog sections
