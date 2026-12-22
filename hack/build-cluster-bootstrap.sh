@@ -41,7 +41,7 @@ die() {
 [ -f "${TEMPLATE}" ] || die "template not found: ${TEMPLATE}"
 [ -f "${MINT_TEMPLATE}" ] || die "mint template not found: ${MINT_TEMPLATE}"
 
-# The same -teamvault-config value `make apply` takes (Makefile.k8s). Defaults to
+# TeamVault config for the credential lookup below. Defaults to
 # the config the repo's own .envrc uses, so an operator who has teamvault-cli set
 # up does not have to export anything.
 TEAMVAULT="${TEAMVAULT:-${HOME}/.config/teamvault-cli/config.json}"
