@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+
+- fix(build-template): pin the resolvable `scripts-mint-iat` digest (`sha256:0478f9d8…`) and pull it with the reflected `docker` secret instead of the missing `buildkit-push-nuke`; bootstrap no longer provisions a per-namespace mint pull secret
+
 ## v0.13.3
 
 - fix: refuse to push a release-shaped `VERSION` from a different `REF` on the cluster arm. `make build BUILD_TARGET=<cluster> REF=master VERSION=vX.Y.Z` now exits non-zero with `ERROR: refusing to push release tag vX.Y.Z from REF=master.` before any script fetch or Job apply, and the same applies when `REF` is empty. A matching `REF=VERSION` release build and non-release scratch tags are unaffected. The guard keys on release-tag shape (`v[0-9]*.[0-9]*.[0-9]*`) and `REF != VERSION`, mirroring `bborbe/agent-claude`'s `Makefile.docker`. Documented in `docs/build-migration-guide.md`.

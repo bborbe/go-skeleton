@@ -1,16 +1,13 @@
 #!/usr/bin/env bash
 # Provisions the cluster-side prerequisites for a remote build: the `build`
-# namespace, the push secret the Job mounts, and the pull secret for the mint
-# image. Idempotent — running it twice exits 0 and leaves exactly one namespace
-# and the same secrets.
+# namespace and the push secret the Job mounts. Idempotent — running it twice
+# exits 0 and leaves exactly one namespace and the same secret.
 #
-# The mint-image pull secret is provisioned here because `hack/build-job.yaml`
-# carries a `mint-token` init container unconditionally: the kubelet has to pull
-# that image before any container runs, and it is served by a private registry.
-# Without the pull secret the pod sits in ImagePullBackOff — including for a
-# public repository, whose clone would otherwise need no credential at all. The
-# container itself is cheap when unused: it exits 0 when the `git-app` secret is
-# absent.
+# The mint-token init container's image is pulled with the cluster's reflected
+# `docker` imagePullSecret, which is present in every namespace and carries the
+# nuke-registry credential, so this script provisions no separate mint pull
+# secret. A per-namespace `buildkit-push-nuke` exists only on sun and NOT in the
+# build namespaces of nukedev or nukeprod.
 #
 # It does NOT create the `git-app` secret that lets a private repository be
 # cloned. That secret (a GitHub App's APP_ID, INSTALLATION_ID and PEM_KEY) is
@@ -25,12 +22,10 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TEMPLATE="${TEMPLATE:-${SCRIPT_DIR}/dockerconfig.json.tpl}"
-MINT_TEMPLATE="${MINT_TEMPLATE:-${SCRIPT_DIR}/dockerconfig-nuke.json.tpl}"
 
 BUILD_TARGET="${1:-}"
 NAMESPACE="${NAMESPACE:-build}"
 BUILD_PUSH_SECRET="${BUILD_PUSH_SECRET:-buildkit-push}"
-MINT_PULL_SECRET="${MINT_PULL_SECRET:-buildkit-push-nuke}"
 
 die() {
 	echo "build-cluster-bootstrap: $*" >&2
@@ -39,7 +34,6 @@ die() {
 
 [ -n "${BUILD_TARGET}" ] || die "usage: $(basename "${BASH_SOURCE[0]}") <sun|nukedev|nukeprod|kubectl-context>"
 [ -f "${TEMPLATE}" ] || die "template not found: ${TEMPLATE}"
-[ -f "${MINT_TEMPLATE}" ] || die "mint template not found: ${MINT_TEMPLATE}"
 
 # TeamVault config for the credential lookup below. Defaults to
 # the config the repo's own .envrc uses, so an operator who has teamvault-cli set
@@ -129,6 +123,5 @@ render_secret() {
 }
 
 render_secret "${TEMPLATE}" "${BUILD_PUSH_SECRET}"
-render_secret "${MINT_TEMPLATE}" "${MINT_PULL_SECRET}"
 
 echo "build-cluster-bootstrap: ready — make build BUILD_TARGET=${BUILD_TARGET}"
