@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+
+- fix(build-template): pin the resolvable `scripts-mint-iat` digest (`sha256:0478f9d8…`) and pull it with the reflected `docker` secret instead of the missing `buildkit-push-nuke`; bootstrap no longer provisions a per-namespace mint pull secret
+
 ## v0.13.2
 
 - **fix** — ec5143c make the k8s deploy templates render and match the built image
