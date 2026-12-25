@@ -48,7 +48,11 @@ BUILD_NAMESPACE ?= build
 BUILD_TIMEOUT ?= 3600
 BUILD_REPO_URL ?= https://github.com/$(SERVICE).git
 BUILD_DOCKERFILE ?= Dockerfile
-BUILD_PUSH_SECRET ?= buildkit-push
+# The push secret is per registry: `buildkit-push` is Docker-Hub-only, while the
+# nuke registry needs `docker` (the reflected cluster secret). Deriving the
+# default from DOCKER_REGISTRY keeps a nuke-registry build from failing 401 at
+# the push after a successful build.
+BUILD_PUSH_SECRET ?= $(if $(filter docker.io,$(DOCKER_REGISTRY)),buildkit-push,docker)
 
 # The cluster build script is shared: it lives in bborbe/coding and is fetched at
 # build time, so a change to it is one PR there instead of one PR in every repo.
