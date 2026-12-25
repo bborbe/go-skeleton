@@ -108,6 +108,18 @@ else
 # empty TAG, so an unset VERSION is a loud failure; any default would instead publish
 # a tag the checked-out tree does not correspond to. Pass it explicitly:
 #   make build BUILD_TARGET=<cluster> REF=<sha> VERSION=<tag>
+#
+# A release-shaped VERSION must be built from its own tag: refuse to push it when
+# REF names any other ref, before the shared script is fetched or a Job is applied.
+# `check-version-tag` does not apply here — the cluster builds REF, not HEAD.
+	@case "$(VERSION)" in \
+		v[0-9]*.[0-9]*.[0-9]*) \
+			if [ "$(REF)" != "$(VERSION)" ]; then \
+				echo "ERROR: refusing to push release tag $(VERSION) from REF=$(REF)." >&2; \
+				echo "  A release image must be built from its own tag: REF=$(VERSION)." >&2; \
+				exit 1; \
+			fi ;; \
+	esac
 	@mkdir -p $(BUILD_SCRIPTS_DIR)
 	@curl -fsSL --retry 3 -H 'Cache-Control: no-cache' -o $(BUILD_SCRIPTS_DIR)/build-cluster.sh $(BUILD_SCRIPTS_URL)/build-cluster.sh
 	@curl -fsSL --retry 3 -H 'Cache-Control: no-cache' -o $(BUILD_SCRIPTS_DIR)/build-job.yaml $(BUILD_SCRIPTS_URL)/build-job.yaml
