@@ -75,7 +75,7 @@ else
 endif
 ```
 
-`REF` is what gets cloned. Set it explicitly for a release build — a Job that clones the default branch while claiming to build a tag produces an image that matches no release and cannot be reproduced later.
+`REF` is what gets cloned. Set it explicitly for a release build — a Job that clones the default branch while claiming to build a tag produces an image that matches no release and cannot be reproduced later. A release-shaped `VERSION` requires `REF=$(VERSION)`; the build refuses otherwise.
 
 `VERSION` is the image tag, and it has **no default**. The cluster arm publishes at `$(VERSION)` rather than `$(BRANCH)` because `git rev-parse --abbrev-ref HEAD` prints the literal string `HEAD` in a detached worktree — which is what a release build uses — so a `$(BRANCH)`-derived tag published every release as `:HEAD` and left the release tag itself empty. `hack/build-cluster.sh` already dies on an empty `TAG`, so an unset `VERSION` is a loud failure rather than a silent mis-tag; any default would instead publish a tag the checked-out tree does not correspond to. The local arm still tags by `$(BRANCH)`, so the `$(BRANCH)` occurrences further down are correct as written.
 
