@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
-## Unreleased
+## v0.13.4
 
 - fix: refuse a release-shaped local build from an untagged tree. The local arm stamps `:$(BRANCH)`, so `make build BUILD_TARGET=local BRANCH=vX.Y.Z` now runs `check-version-tag` and exits non-zero with `ERROR: refusing to build release-shaped vX.Y.Z from this tree.` naming HEAD's tag (or `<untagged>`) unless HEAD is exactly at that tag; `ALLOW_UNTAGGED_BUILD=1` bypasses the check for scratch builds. A plain branch build (`BRANCH=master`) and a tagged release-shaped build are unaffected. The guard is local-arm only (the cluster arm builds `REF`, not `HEAD`) and keys on the same release-shape glob (`v[0-9]*.[0-9]*.[0-9]*`) as the cluster arm's `REF != VERSION` guard. Documented in `docs/build-migration-guide.md`. Task: 6220cefd-6955-476c-801d-4ccfccc30bb4
 - fix(build-template): pin the resolvable `scripts-mint-iat` digest (`sha256:0478f9d8…`) and pull it with the reflected `docker` secret instead of the missing `buildkit-push-nuke`; bootstrap no longer provisions a per-namespace mint pull secret
