@@ -81,6 +81,8 @@ endif
 
 **The local arm carries two requirements that are not obvious, and both fail quietly.** `--output type=docker,rewrite-timestamp=true,unpack=false`: the exporter **rejects** `rewrite-timestamp` together with `unpack`, so `unpack=false` is not an optimisation. And `--provenance=false --sbom=false`: the attestation manifests carry their own build timestamps, so they change the image ID even when the manifest and config match — leave them on and repeated builds of one commit still differ. Use `docker buildx build` rather than `docker build`, which pins the image config clock but not the layer tars.
 
+**A release-shaped local build must come from its own tag.** The local arm stamps `:$(BRANCH)`, so a `BRANCH` matching the release-shape glob `v[0-9]*.[0-9]*.[0-9]*` — the same glob the cluster arm's `VERSION` guard keys on — is refused unless `HEAD`'s exact tag (`git describe --tags --exact-match HEAD`) is that value: `make build BUILD_TARGET=local BRANCH=vX.Y.Z` prints `ERROR: refusing to build release-shaped vX.Y.Z from this tree.`, names HEAD's tag (or `<untagged>`), and exits non-zero. `ALLOW_UNTAGGED_BUILD=1` is the deliberate escape hatch for a scratch build: `ALLOW_UNTAGGED_BUILD=1 make build BUILD_TARGET=local BRANCH=v0.0.0-scratch` prints `ALLOW_UNTAGGED_BUILD set — skipping version/tag check` and proceeds. The guard is local-arm only, because the cluster arm builds `REF`, not `HEAD`, and has its own `REF != VERSION` guard above.
+
 The `build` target alone is not enough. `upload` and `clean` must also become no-ops for remote targets, because the Job already pushed and no local image exists:
 
 ```make
@@ -109,6 +111,7 @@ Without the `upload` guard, `make buca BUILD_TARGET=sun` fails at the end of an 
 | `BUILD_TIMEOUT` | `3600` | seconds before the runner gives up |
 | `REF` | — | the ref to clone; **set this for a release build** |
 | `VERSION` | — | the image tag on the cluster arm; **required — no default**, see § 1 |
+| `ALLOW_UNTAGGED_BUILD` | — | non-empty bypasses the local arm's release-tag check (`check-version-tag`) for a scratch build, see § 1 |
 | `GIT_SECRET` | `git-app` | overrides the template's literal secret name; **absent = anonymous clone** |
 | `MINT_IMAGE` | pinned by digest | overrides the template's literal mint image |
 | `MINT_PULL_SECRET` | `docker` | overrides the pull secret for `MINT_IMAGE` |
