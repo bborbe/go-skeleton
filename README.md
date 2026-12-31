@@ -113,6 +113,8 @@ Configuration is managed through environment variables. See `example.env` for de
 | `DATADIR` | Database storage directory | (required) |
 | `BATCH_SIZE` | Kafka batch consume size | `1` |
 
+`make run` reads `SKELETON_PORT` from `example.env` and passes it as `-listen=localhost:${SKELETON_PORT}`; it is a Makefile convenience, not a service environment variable.
+
 ### Build/Deployment Configuration
 
 | Variable | Description |
