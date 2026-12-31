@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## v0.13.7
+
+- **fix** — aef7c21 list the addlicense target in the README development commands
+
 ## v0.13.6
 
 - **fix** — d811931 correct the README release trigger to the commit-range mode
