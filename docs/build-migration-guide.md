@@ -2,7 +2,7 @@
 
 How to take a `bborbe` repo that builds its container image on the invoking machine and move that build into a cluster. Written against `go-skeleton`, which carries the reference implementation in `hack/` and `Makefile.docker`.
 
-`build-cluster.sh` is not vendored in this repo: `Makefile.docker` fetches it and `build-job.yaml` from `bborbe/coding` into `.build-scripts/` at build time, so every mention of `hack/build-cluster.sh` below names that fetched script. Only `hack/cluster-alias.sh` and `hack/build-job.yaml` stay in the repo.
+`build-cluster.sh` is not vendored in this repo: `Makefile.docker` fetches it (and `build-job.yaml`) from `bborbe/coding` into `.build-scripts/` at build time and calls `.build-scripts/build-cluster.sh`, so the `hack/build-cluster.sh` invocation in the `build` target snippet below shows the earlier vendored form. `hack/` still holds `build-cluster-bootstrap.sh`, `build-job.yaml`, `cluster-alias.sh` and the two `dockerconfig*.json.tpl` templates.
 
 The build does not change shape: same Dockerfile, same build args, same tag. Only the machine running BuildKit changes. The executor is a `buildctl-daemonless.sh` Job, which mounts the push credential inside the pod — so the registry credential never sits on the Mac. (A buildx builder with the kubernetes driver would forward the client's registry auth and keep the credential where this change exists to remove it.)
 
