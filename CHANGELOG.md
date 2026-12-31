@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## v0.13.14
+
+- **fix** — b31bb3a correct the .maintainer.yaml autoRelease comment for the from-commits trigger
+
 ## v0.13.13
 
 - **fix** — cab0e00 note in the README Quick Start that make run resolves the Sentry DSN through teamvault-cli, 7361c70 name teamvault-url and its --teamvault-config flag in the README Quick Start note, 75f36fc drop the tilde path from the README Quick Start teamvault note
