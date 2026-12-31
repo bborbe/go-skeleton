@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## v0.13.10
+
+- **fix** — 9696029 note in the build migration guide that build-cluster.sh is fetched from bborbe/coding, f49a9b9 correct the build-cluster.sh note to name the files hack/ still holds
+
 ## v0.13.9
 
 - **fix** — 29c2851 state in the README that Kafka is required at startup, not optional
