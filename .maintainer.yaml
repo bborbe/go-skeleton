@@ -1,9 +1,12 @@
 # Opts this repo into maintainer-bot behaviors. Read per-repo by the maintainer agents.
 #
 # release.autoRelease: when true, the github-release watcher emits a release task
-# when CHANGELOG.md has a non-empty "## Unreleased" section and master has moved;
-# the github-releaser agent then rewrites "## Unreleased" -> "## vX.Y.Z", commits,
-# tags, and pushes directly to the default branch.
+# when master has moved and there is something to release — a non-empty
+# "## Unreleased" section in CHANGELOG.md, or, with `changelog: from-commits`
+# (which this repo sets below), a releasable commit in the range since the last
+# tag; the github-releaser agent then rewrites "## Unreleased" -> "## vX.Y.Z" or
+# builds the section from the commit subjects, commits, tags, and pushes
+# directly to the default branch.
 #
 # Absence of this file (or release.autoRelease: false) = opted out (no auto-release).
 #
