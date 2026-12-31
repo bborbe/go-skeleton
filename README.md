@@ -71,7 +71,7 @@ make run
 make precommit
 ```
 
-`make run` resolves the Sentry DSN through `teamvault-url` (installed by `make deps`) with `--teamvault-config ~/.teamvault.json` and the `SENTRY_DSN_KEY` key name from `example.env` (replace the `changeme` placeholder before the first run).
+`make run` resolves the Sentry DSN through `teamvault-url` (installed by `make deps`), which reads the teamvault config file named by the `--teamvault-config` flag in `Makefile:10`, and looks up the `SENTRY_DSN_KEY` key name from `example.env` (replace the `changeme` placeholder before the first run).
 
 ## Standard Endpoints
 
