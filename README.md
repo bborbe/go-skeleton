@@ -148,7 +148,7 @@ Multi-stage Docker build included. See `Dockerfile` and `Makefile.docker`.
 
 ### Releasing
 
-Releases are cut by the `github-releaser` pipeline from the `## Unreleased` section of `CHANGELOG.md`. The agent rewrites that heading to `## vX.Y.Z`, commits, tags, and pushes directly to `master` — so a non-empty `## Unreleased` is the trigger, and merging a CHANGELOG bullet is what starts a release.
+Releases are cut by the `github-releaser` pipeline from the releasable commits since the last tag. This repo declares `changelog: from-commits` in `.maintainer.yaml`, so the release watcher compares the last tag with `master` and emits a release task when the range holds a non-merge `feat`, `fix`, `perf` or `revert` commit without a `Changelog: skip` trailer. The agent builds the `## vX.Y.Z` section of `CHANGELOG.md` from those commit subjects, commits, tags, and pushes directly to `master` — so a releasable commit is the trigger, and PRs here do not touch `CHANGELOG.md`.
 
 This repo is released by the **dev**-stage pipeline only. It is the dev pipeline's canary, so the prod release watcher excludes it (`!github.com/bborbe/go-skeleton`) and the dev watcher's allowlist names it alone — the two stages watch disjoint repo sets so their task IDs cannot collide.
 
