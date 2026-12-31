@@ -33,7 +33,7 @@
 - **Go 1.27+** (tested with Go 1.27.5 or later, matching `go.mod`)
 - **Docker** (for containerized builds)
 - **Make** (for development commands)
-- **Kafka** (optional, for message broker features)
+- **Kafka** (required — `KAFKA_BROKERS` is a required setting and the service connects to the brokers at startup; `example.env` carries the local broker address)
 
 ---
 
