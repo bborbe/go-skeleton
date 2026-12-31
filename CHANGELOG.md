@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## v0.13.12
+
+- **fix** — 5c0d3e6 use the manifests' LISTEN port 9090 in the README pprof reach-out command
+
 ## v0.13.11
 
 - **fix** — 36dba61 align the README development commands comment column after the addlicense line
