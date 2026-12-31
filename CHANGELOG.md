@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## v0.13.6
+
+- **fix** — d811931 correct the README release trigger to the commit-range mode
+
 ## v0.13.5
 
 - **fix** — e90a0cb align the README Go requirement with go.mod (1.27.5)
