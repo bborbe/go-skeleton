@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## v0.13.11
+
+- **fix** — 36dba61 align the README development commands comment column after the addlicense line
+
 ## v0.13.10
 
 - **fix** — 9696029 note in the build migration guide that build-cluster.sh is fetched from bborbe/coding, f49a9b9 correct the build-cluster.sh note to name the files hack/ still holds
