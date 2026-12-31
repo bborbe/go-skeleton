@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## v0.13.8
+
+- **fix** — bfd7f3a document SKELETON_PORT for make run in the README configuration section
+
 ## v0.13.7
 
 - **fix** — aef7c21 list the addlicense target in the README development commands
