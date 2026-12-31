@@ -94,6 +94,7 @@ make format    # Code formatting (gofmt, goimports-reviser, golines)
 make generate  # Code generation
 make test      # Run tests with coverage
 make check     # Security and quality checks (lint, vet, vulncheck, osv-scanner, trivy)
+make addlicense # Add the BSD license header to every Go file (runs in precommit)
 make precommit # Complete development workflow
 ```
 
