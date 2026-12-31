@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
+## v0.13.13
+
+- **fix** — cab0e00 note in the README Quick Start that make run resolves the Sentry DSN through teamvault-cli, 7361c70 name teamvault-url and its --teamvault-config flag in the README Quick Start note, 75f36fc drop the tilde path from the README Quick Start teamvault note
+
 ## v0.13.12
 
 - **fix** — 5c0d3e6 use the manifests' LISTEN port 9090 in the README pprof reach-out command
