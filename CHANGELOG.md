@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 Please choose versions by [Semantic Versioning](http://semver.org/).
 
-## Unreleased
+## v0.13.15
 
 - chore: update github.com/bborbe/boltkv to v1.18.3, github.com/bborbe/http to v1.29.3, github.com/bborbe/kafka to v1.31.0, github.com/onsi/ginkgo/v2 to v2.41.1, github.com/onsi/gomega to v1.47.7
 
